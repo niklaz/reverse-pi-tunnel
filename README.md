@@ -1,6 +1,7 @@
 # Reverse Pi Tunnel
 
 Modernized reverse SSH tunnel for exposing a local service via a remote host.
+Status: stable for single-host reverse tunnels.
 
 ## Requirements
 
