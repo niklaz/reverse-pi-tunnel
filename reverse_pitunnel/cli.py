@@ -55,11 +55,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _wait_for_internet(logger, timeout: int, interval: int) -> bool:
-    logger.info("Waiting for internet connectivity")
+    logger.info("Waiting for internet connection")
     elapsed = 0
     while elapsed <= timeout:
         if check_connection():
-            logger.info("Internet connectivity established")
+            logger.info("Internet connection established")
             return True
         if elapsed >= timeout:
             break
