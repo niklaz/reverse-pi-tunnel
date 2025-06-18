@@ -28,6 +28,12 @@ Example:
 python -m reverse_pitunnel 8080 203.0.113.10:2222 ubuntu ~/.ssh/id_ed25519
 ```
 
+Password example (not recommended):
+
+```bash
+python -m reverse_pitunnel 8080 203.0.113.10:2222 ubuntu --password 's3cret'
+```
+
 ## Options
 
 - `--ssh-port`: SSH port on the remote host (default: 22)
