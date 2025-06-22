@@ -40,8 +40,12 @@ python -m reverse_pitunnel 8080 203.0.113.10:2222 ubuntu --password 's3cret'
 - `--password`: SSH password (discouraged; prefer keys)
 - `--local-host`: Local host to connect to (default: 127.0.0.1)
 - `--internet-timeout`: Seconds to wait for internet (default: 300)
+- `--internet-interval`: Seconds between internet checks (default: 10)
 - `--ssh-timeout`: Seconds to wait for SSH (default: 180)
+- `--ssh-interval`: Seconds between SSH retries (default: 10)
 - `--tunnel-retry-interval`: Seconds between tunnel retries (default: 10)
+- `--log-level`: Logging level (default: INFO)
+- `--keepalive`: SSH keepalive interval in seconds (default: 30)
 
 ## Notes
 
