@@ -46,6 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--password", default=None, help="SSH password (discouraged)")
     parser.add_argument("--local-host", default="127.0.0.1", help="Local host to connect to")
     parser.add_argument("--log-level", default="INFO", help="Logging level")
+    parser.add_argument("--keepalive", type=int, default=30, help="SSH keepalive interval in seconds")
     parser.add_argument("--internet-timeout", type=int, default=300, help="Seconds to wait for internet")
     parser.add_argument("--internet-interval", type=int, default=10, help="Seconds between internet checks")
     parser.add_argument("--ssh-timeout", type=int, default=180, help="Seconds to wait for SSH connection")
@@ -69,11 +70,21 @@ def _wait_for_internet(logger, timeout: int, interval: int) -> bool:
     return False
 
 
-def _connect_ssh(logger, host: str, port: int, user: str, key: str | None, password: str | None, timeout: int, interval: int):
+def _connect_ssh(
+    logger,
+    host: str,
+    port: int,
+    user: str,
+    key: str | None,
+    password: str | None,
+    keepalive: int,
+    timeout: int,
+    interval: int,
+):
     logger.info("Connecting to SSH host %s:%s", host, port)
     elapsed = 0
     while elapsed <= timeout:
-        client = open_ssh_connection(host, port, user, key, password)
+        client = open_ssh_connection(host, port, user, key, password, keepalive=keepalive)
         if client is not None:
             logger.info("SSH connected")
             return client
@@ -105,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         args.remote_user,
         args.identity_file,
         args.password,
+        args.keepalive,
         args.ssh_timeout,
         args.ssh_interval,
     )
