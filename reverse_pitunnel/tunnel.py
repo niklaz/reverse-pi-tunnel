@@ -21,6 +21,7 @@ def _proxy_handler(
     stop_event: threading.Event,
 ) -> None:
     sock = socket.socket()
+    sock.settimeout(10.0)
     try:
         sock.connect((local_host, local_port))
     except Exception as exc:
