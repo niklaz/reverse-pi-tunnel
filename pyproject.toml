@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reverse-pi-tunnel"
+version = "0.1.0"
+description = "Reverse SSH tunnel for exposing a local service via a remote host."
+readme = "README.md"
+requires-python = ">=3.13"
+license = {text = "MIT"}
+authors = [
+  {name = "Reverse Pi Tunnel Maintainers"},
+]
+keywords = ["ssh", "tunnel", "reverse", "forwarding"]
+dependencies = [
+  "paramiko>=3.4",
+]
+
+[project.scripts]
+pitunnel = "reverse_pitunnel.cli:main"
+
+[tool.setuptools]
+packages = ["reverse_pitunnel"]
