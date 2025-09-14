@@ -14,6 +14,7 @@ Status: stable for single-host reverse tunnels.
 python -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
+pip install -e .
 ```
 
 ## Usage
